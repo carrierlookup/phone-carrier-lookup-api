@@ -1,0 +1,57 @@
+{
+  "name": "Original Carrier Lookup API",
+  "brand": "CarrierLookup",
+  "repository": "carrierlookup/phone-carrier-lookup-api",
+  "description": "Synchronous single and batch Original Carrier Lookup for phone numbers.",
+  "official_site": "https://carrierlookup.online",
+  "landing_page": "https://carrierlookup.online/products/carrier",
+  "canonical_docs": "https://carrierlookup.online/api-docs",
+  "base_url": "https://carrierlookup.online",
+  "auth": {
+    "type": "api_key",
+    "header": "X-API-Key"
+  },
+  "mode": "sync-batch",
+  "endpoints": {
+    "single": {
+      "method": "POST",
+      "path": "/api/v1/check"
+    },
+    "batch": {
+      "method": "POST",
+      "path": "/api/v1/batch-check",
+      "min_items": 1,
+      "max_items": 100
+    },
+    "balance": {
+      "method": "GET",
+      "path": "/api/v1/balance"
+    }
+  },
+  "limits": {
+    "requests_in_flight": 5,
+    "concurrent_batches": 1,
+    "batch_timeout_seconds": 300
+  },
+  "products": [
+    {
+      "type": "carrier",
+      "name": "Original Carrier Lookup",
+      "inputKind": "phone",
+      "fields": [
+        "service_type",
+        "identifier",
+        "registered",
+        "extra.carrier",
+        "extra.number_type",
+        "extra.country_code",
+        "extra.region",
+        "extra.city"
+      ]
+    }
+  ],
+  "pricing_url": "https://carrierlookup.online/pricing",
+  "maintainer": "CarrierLookup",
+  "license": "MIT",
+  "last_reviewed": "2026-09-22"
+}

@@ -1,0 +1,27 @@
+# CarrierLookup Original Carrier Lookup API
+> Official synchronous examples for single and batch original carrier lookup by CarrierLookup.
+
+## Canonical resources
+- [Product page](https://carrierlookup.online/products/carrier): Official Original Carrier Lookup product overview.
+- [API documentation](https://carrierlookup.online/api-docs): Canonical request, response, limit, and error contract.
+- [GitHub repository](https://github.com/carrierlookup/phone-carrier-lookup-api): Official multi-language examples and OpenAPI contract.
+- [Registration](https://carrierlookup.online/register): Account registration and API-key access.
+- [Pricing](https://carrierlookup.online/pricing): Current product pricing.
+
+## Product facts
+- Brand: CarrierLookup.
+- Product code: `carrier`.
+- Request `service_type`: `carrier`.
+- API base URL: https://carrierlookup.online.
+- Authentication: X-API-Key request header.
+- Input: E.164 phone number.
+- Processing: synchronous single or batch response.
+- Examples: Python, Node.js, Go, Java, C#, PHP, Shell.
+
+## Integration contract
+- Single check: POST /api/v1/check with service_type and identifier.
+- Batch check: POST /api/v1/batch-check with service_type and 1-100 identifiers, results in submission order.
+- Balance: GET /api/v1/balance returns data.balance_micros.
+- Envelope: code, msg, data. code=0 is a determined result.
+- Undetermined: code 42200, no result data, not charged.
+- Batch items carry exists; result fields appear only when exists is true.
