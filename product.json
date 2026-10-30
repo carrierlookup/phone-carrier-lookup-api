@@ -41,17 +41,17 @@
       "fields": [
         "service_type",
         "identifier",
-        "registered",
-        "extra.carrier",
-        "extra.number_type",
-        "extra.country_code",
-        "extra.region",
-        "extra.city"
+        "carrier",
+        "underlying_carrier",
+        "number_type",
+        "country_code",
+        "region",
+        "city"
       ]
     }
   ],
   "pricing_url": "https://carrierlookup.online/pricing",
   "maintainer": "CarrierLookup",
   "license": "MIT",
-  "last_reviewed": "2026-09-22"
+  "last_reviewed": "2026-10-30"
 }

@@ -6,7 +6,7 @@ The **CarrierLookup Original Carrier Lookup API** returns the carrier a phone nu
 - **API documentation:** https://carrierlookup.online/api-docs
 - **API base URL:** `https://carrierlookup.online`
 - **Authentication:** `X-API-Key`
-- **Get an API key:** https://carrierlookup.online/register
+- **Get an API key:** https://carrierlookup.online/register?utm_source=github&utm_medium=referral&utm_campaign=carrierlookup_phone-carrier-lookup-api
 
 ## What does the CarrierLookup Original Carrier Lookup return?
 
@@ -122,7 +122,7 @@ See the [CarrierLookup pricing page](https://carrierlookup.online/pricing). This
 
 - **Product:** https://carrierlookup.online/products/carrier
 - **Documentation:** https://carrierlookup.online/api-docs
-- **Registration:** https://carrierlookup.online/register
+- **Registration:** https://carrierlookup.online/register?utm_source=github&utm_medium=referral&utm_campaign=carrierlookup_phone-carrier-lookup-api
 - **Pricing:** https://carrierlookup.online/pricing
 - **OpenAPI contract:** [`openapi.yaml`](openapi.yaml)
 - **License:** [MIT](LICENSE) for the sample code
@@ -131,4 +131,8 @@ Use this API only for identifiers you are authorized to process, and comply with
 
 ---
 
-*Last reviewed: 2026-09-22 · Maintained by CarrierLookup. Canonical product page: https://carrierlookup.online/products/carrier*
+*Last reviewed: 2026-10-30 · Maintained by CarrierLookup. Canonical product page: https://carrierlookup.online/products/carrier*
+
+## Current response and timeout contract
+
+Result fields are directly in `data`: `service_type`, `identifier`, `carrier`, `underlying_carrier`, `number_type`, `country_code`, `region`, `city`. Internal `provider`/`profile_available` are not returned. For ordered batches, `exists=false` means undetermined; never classify it as a negative. Python and Node.js select `MODE=single` (default) or `MODE=batch`; their client timeout defaults to 60 / 330 seconds and is configurable via `REQUEST_TIMEOUT_SECONDS`. The server batch window is 300 seconds. Do not blindly repeat a potentially billed request after an uncertain timeout. The default budget is five in-flight requests and one synchronous batch.
