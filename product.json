@@ -2,16 +2,15 @@
   "name": "Original Carrier Lookup API",
   "brand": "CarrierLookup",
   "repository": "carrierlookup/phone-carrier-lookup-api",
-  "description": "Synchronous single and batch Original Carrier Lookup for phone numbers.",
+  "description": "Find the carrier a number was originally allocated to, with line type and location.",
   "official_site": "https://carrierlookup.online",
-  "landing_page": "https://carrierlookup.online/products/carrier",
   "canonical_docs": "https://carrierlookup.online/api-docs",
-  "base_url": "https://carrierlookup.online",
+  "base_url": "https://api.carrierlookup.online",
   "auth": {
     "type": "api_key",
-    "header": "X-API-Key"
+    "header": "X-API-Key",
+    "env": "CARRIERLOOKUP_API_KEY"
   },
-  "mode": "sync-batch",
   "endpoints": {
     "single": {
       "method": "POST",
@@ -19,28 +18,21 @@
     },
     "batch": {
       "method": "POST",
-      "path": "/api/v1/batch-check",
-      "min_items": 1,
-      "max_items": 100
+      "path": "/api/v1/batch-check"
     },
     "balance": {
       "method": "GET",
       "path": "/api/v1/balance"
     }
   },
-  "limits": {
-    "requests_in_flight": 5,
-    "concurrent_batches": 1,
-    "batch_timeout_seconds": 300
-  },
   "products": [
     {
-      "type": "carrier",
+      "code": "carrier",
       "name": "Original Carrier Lookup",
-      "inputKind": "phone",
+      "mode": "sync",
+      "input": "phone",
+      "landing_page": "https://carrierlookup.online/products/carrier",
       "fields": [
-        "service_type",
-        "identifier",
         "carrier",
         "underlying_carrier",
         "number_type",
@@ -51,7 +43,6 @@
     }
   ],
   "pricing_url": "https://carrierlookup.online/pricing",
-  "maintainer": "CarrierLookup",
   "license": "MIT",
-  "last_reviewed": "2026-10-30"
+  "last_reviewed": "2026-11-30"
 }
